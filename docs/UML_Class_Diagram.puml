@@ -1,0 +1,127 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+hide empty members
+
+class Main {
+  - DATA_FILE: String
+  + main(args: String[]): void
+  - printMenu(): void
+  - handleMenuChoice(choice: int, taskManager: TaskManager, categoryManager: CategoryManager, inputHelper: InputHelper, fileManager: FileManager): boolean
+  - addTaskFlow(taskManager: TaskManager, categoryManager: CategoryManager, inputHelper: InputHelper): void
+  - deleteTaskFlow(taskManager: TaskManager, inputHelper: InputHelper): void
+  - markCompletedFlow(taskManager: TaskManager, inputHelper: InputHelper): void
+  - searchTaskFlow(taskManager: TaskManager, inputHelper: InputHelper): void
+  - filterByCategoryFlow(taskManager: TaskManager, categoryManager: CategoryManager, inputHelper: InputHelper): void
+  - updateTaskFlow(taskManager: TaskManager, categoryManager: CategoryManager, inputHelper: InputHelper): void
+  - saveLoadMenuFlow(taskManager: TaskManager, fileManager: FileManager, inputHelper: InputHelper): void
+  - saveTasksFlow(taskManager: TaskManager, fileManager: FileManager): void
+  - loadTasksFlow(taskManager: TaskManager, fileManager: FileManager, inputHelper: InputHelper): void
+  - loadTasksAtStartup(taskManager: TaskManager, fileManager: FileManager): void
+  - exitWithSaveOption(taskManager: TaskManager, fileManager: FileManager, inputHelper: InputHelper): void
+}
+
+class Task {
+  - id: int
+  - title: String
+  - category: String
+  - priority: String
+  - completed: boolean
+  + Task(id: int, title: String, category: String, priority: String)
+  + Task(id: int, title: String, category: String, priority: String, completed: boolean)
+  + getId(): int
+  + setId(id: int): void
+  + getTitle(): String
+  + setTitle(title: String): void
+  + getCategory(): String
+  + setCategory(category: String): void
+  + getPriority(): String
+  + setPriority(priority: String): void
+  + isCompleted(): boolean
+  + setCompleted(completed: boolean): void
+  + toString(): String
+}
+
+class TaskManager {
+  - tasks: ArrayList<Task>
+  - nextId: int
+  + TaskManager()
+  + getTasks(): ArrayList<Task>
+  + getNextId(): int
+  + addTask(title: String, category: String, priority: String): Task
+  + deleteTaskById(id: int): boolean
+  + markTaskCompleted(id: int): boolean
+  + updateTaskById(id: int, newTitle: String, newCategory: String, newPriority: String): boolean
+  + searchByTitle(keyword: String): ArrayList<Task>
+  + filterByCategory(category: String): ArrayList<Task>
+  + listAllTasks(): void
+  + getCompletedTaskCount(): int
+  + getTotalTaskCount(): int
+  + printStatistics(): void
+  + sortByPriorityThenId(): void
+  + sortByIdAscending(): void
+  + sortByCompletionThenPriority(): void
+  + replaceAllTasks(loadedTasks: ArrayList<Task>): void
+}
+
+class CategoryManager {
+  - categories: String[]
+  + CategoryManager()
+  + getCategories(): String[]
+  + setCategories(categories: String[]): void
+  + displayCategories(): void
+  + getCategoryByIndex(index: int): String
+  + isValidCategory(category: String): boolean
+}
+
+class InputHelper {
+  - scanner: Scanner
+  + InputHelper()
+  + readInt(prompt: String): int
+  + readIntInRange(prompt: String, min: int, max: int): int
+  + readNonEmptyString(prompt: String): String
+  + readPriority(prompt: String): String
+  + readYesNo(prompt: String): String
+}
+
+class FileManager {
+  - HEADER: String
+  - DELIMITER: String
+  + saveTasks(filePath: String, tasks: ArrayList<Task>): boolean
+  + saveTasksWithReport(filePath: String, tasks: ArrayList<Task>): SaveReport
+  + loadTasks(filePath: String): ArrayList<Task>
+  + loadTasksWithReport(filePath: String): LoadReport
+}
+
+class SaveReport {
+  - success: boolean
+  - savedCount: int
+  + isSuccess(): boolean
+  + getSavedCount(): int
+}
+
+class LoadReport {
+  - tasks: ArrayList<Task>
+  - loadedCount: int
+  - skippedCount: int
+  - success: boolean
+  - fileExists: boolean
+  + getTasks(): ArrayList<Task>
+  + getLoadedCount(): int
+  + getSkippedCount(): int
+  + isSuccess(): boolean
+  + isFileExists(): boolean
+}
+
+Main ..> TaskManager : uses
+Main ..> CategoryManager : uses
+Main ..> InputHelper : uses
+Main ..> FileManager : uses
+
+TaskManager "1" *-- "0..*" Task : manages
+FileManager ..> Task : parses/saves
+FileManager *-- SaveReport
+FileManager *-- LoadReport
+
+@enduml

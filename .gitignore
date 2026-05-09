@@ -1,0 +1,15 @@
+# Java
+*.class
+*.jar
+*.war
+
+# App data / backups (optional: uncomment if you don't want data in repo)
+# tasks_data.txt
+# *.bak
+
+# OS / IDE
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
