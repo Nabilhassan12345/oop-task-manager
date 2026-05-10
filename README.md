@@ -6,13 +6,12 @@ This is a Java console-based OOP project for university submission.
 
 ## Team Information
 
-- Group Name: `TODO`
+- Group Name: `RuntimeTeam`
 - Topic: `Task/To-Do Manager (categories & priorities)`
-- Student 1: `TODO_NAME` - `TODO_ID`
-- Student 2: `TODO_NAME` - `TODO_ID`
-- Student 3 (optional): `TODO_NAME` - `TODO_ID`
-- Student 4 (optional): `TODO_NAME` - `TODO_ID`
-- Project Leader: `TODO_NAME`
+- Student 1: `Yusuf Sencer Coruk` - `9A220007`
+- Student 2: `Nabil Hassan Mohamed Ali` - `9A230110`
+- Student 3: `Emirhan İnce` - `9A220051`
+- Project Leader: `Yusuf Sencer Coruk`
 
 ## How To Run
 
